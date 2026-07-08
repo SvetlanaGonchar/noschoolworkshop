@@ -1,0 +1,39 @@
+<nav></nav>
+<main></main>
+<script src="https://cdn.jsdelivr.net/gh/netizenorg/netnet-standard-library@1.0.1/build/nn.min.js"></script>
+<script>
+  
+  nn.create('button')
+    .content('save')
+    .addTo('nav')
+    .on('click', function(){
+      const m = nn.get('main')  
+      nn.download(m, 'art.html')
+    })
+  
+  function Emoji () {
+    if (!nn.mouseDown) return
+    const x = nn.mouseX
+    const y = nn.mouseY
+    const h = nn.random(360)
+    const s = nn.random(1,5)
+    const url = 'https://netizen.org/'
+    //nn.create('h1')
+      nn.create('iframe')
+     // .content('💖')
+      .set('src', url)
+      .addTo('main')
+      .positionOrigin('center')
+      .position(x, y)
+      .css('user-select', 'none')
+    //  .scale(s)
+     // .rotate(h)
+     // .hueRotate(h)
+    
+  }
+  
+  //nn.times(1000, Emoji)
+  
+  nn.on('mousemove', Emoji)
+  
+</script>
